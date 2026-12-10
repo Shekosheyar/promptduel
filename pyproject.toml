@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "promptduel"
+version = "0.1.0"
+description = "Run the same prompt on every AI model and compare answers, cost, and speed in one report."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shekosheyar" }]
+keywords = ["llm", "ai", "prompt", "model-comparison", "benchmark", "evaluation", "cli"]
+dependencies = [
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+promptduel = "promptduel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Shekosheyar/promptduel"
+Issues = "https://github.com/Shekosheyar/promptduel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/promptduel"]

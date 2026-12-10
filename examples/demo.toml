@@ -1,0 +1,21 @@
+# Demo eval file. Run it with no API keys:
+#   promptduel run --file examples/demo.toml
+# Then try real models, for example:
+#   promptduel run --file examples/demo.toml --models openai:gpt-4o-mini anthropic:claude-sonnet-4-5 ollama:llama3.2
+
+title = "Demo eval"
+
+[[tasks]]
+name = "haiku"
+prompt = "Write a haiku about rain in the city."
+models = ["mock:demo-a", "mock:demo-b"]
+
+[[tasks]]
+name = "explain simply"
+prompt = "Explain recursion to a 10 year old in two sentences."
+models = ["mock:demo-a", "mock:demo-b"]
+
+[[tasks]]
+name = "code"
+prompt = "Write a Python function that returns the nth Fibonacci number."
+models = ["mock:demo-a", "mock:demo-b"]
