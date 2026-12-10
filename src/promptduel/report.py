@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 
-from .runner import ModelRun, TaskOutcome
+from .runner import TaskOutcome
 
 
 def _fmt_cost(cost: float | None) -> str:
@@ -24,7 +24,7 @@ def render_text(outcomes: list[TaskOutcome]) -> str:
         lines.append(f"=== {outcome.name} ===")
         lines.append(f"PROMPT: {outcome.prompt}")
         lines.append("")
-        for run in outcomes_runs(outcome):
+        for run in outcome.runs:
             lines.append(f"--- {run.spec} ({run.provider}) ---")
             if run.error:
                 lines.append(f"error: {run.error}")
@@ -38,10 +38,6 @@ def render_text(outcomes: list[TaskOutcome]) -> str:
             )
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
-
-
-def outcomes_runs(outcome: TaskOutcome) -> list[ModelRun]:
-    return outcome.runs
 
 
 def render_json(outcomes: list[TaskOutcome]) -> str:
@@ -115,6 +111,7 @@ def render_html(outcomes: list[TaskOutcome], title: str = "PromptDuel report") -
         )
     return (
         "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{html.escape(title)}</title><style>{_CSS}</style></head><body>"
         f"<h1>{html.escape(title)}</h1>"
         + "".join(sections)

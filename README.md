@@ -1,5 +1,9 @@
 # PromptDuel
 
+[![Tests](https://github.com/Shekosheyar/promptduel/actions/workflows/tests.yml/badge.svg)](https://github.com/Shekosheyar/promptduel/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
 Run the same prompt on every AI model. Compare the answers, cost, and speed in one report.
 
 You know the moment: three chat tabs open, same prompt pasted into each one, scrolling back and forth trying to remember which answer came from which model and what it cost. PromptDuel does that run for you in one command.
