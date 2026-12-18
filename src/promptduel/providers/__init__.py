@@ -14,6 +14,7 @@ from .google import GoogleProvider
 from .mock import MockProvider
 from .ollama import OllamaProvider
 from .openai import OpenAIProvider
+from .mistral import MistralProvider
 
 PROVIDERS: dict[str, type[BaseProvider]] = {
     "mock": MockProvider,
@@ -21,11 +22,12 @@ PROVIDERS: dict[str, type[BaseProvider]] = {
     "openai": OpenAIProvider,
     "anthropic": AnthropicProvider,
     "google": GoogleProvider,
+    "mistral": MistralProvider,
 }
-
 ALIASES: dict[str, str] = {
     "gemini": "google",
     "claude": "anthropic",
+
 }
 
 _MODEL_PREFIXES: list[tuple[tuple[str, ...], str]] = [

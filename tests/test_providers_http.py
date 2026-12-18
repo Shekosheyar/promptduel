@@ -14,7 +14,7 @@ from promptduel.providers.base import ProviderError
 from promptduel.providers.google import GoogleProvider
 from promptduel.providers.ollama import OllamaProvider
 from promptduel.providers.openai import OpenAIProvider
-
+from promptduel.providers.mistral import MistralProvider
 
 def test_openai_parses_choices_and_usage():
     provider = OpenAIProvider(api_key="test-key")
@@ -87,16 +87,68 @@ def test_ollama_parses_response_and_counts():
     assert result.input_tokens == 9
     assert result.output_tokens == 4
     assert result.provider == "ollama"
+def test_mistral_parses_choices_and_usage():
+    provider = MistralProvider(api_key="test-key")
 
+    provider._post_json = lambda url, payload, headers=None: {  # noqa: SLF001
+        "choices": [{"message": {"content": "hello from mistral"}}],
+        "usage": {"prompt_tokens": 11, "completion_tokens": 7},
+    }
 
+    result = provider.complete("hi", "mistral-small-latest")
+
+    assert result.text == "hello from mistral"
+    assert result.input_tokens == 11
+    assert result.output_tokens == 7
+    assert result.provider == "mistral"
+    assert result.model == "mistral-small-latest"
+def test_mistral_sends_bearer_key_and_model():
+    seen = {}
+
+    def fake_post(url, payload, headers=None):
+        seen["url"] = url
+        seen["payload"] = payload
+        seen["headers"] = headers or {}
+
+        return {
+            "choices": [{"message": {"content": "ok"}}],
+            "usage": {},
+        }
+
+    provider = MistralProvider(api_key="test-key")
+    provider._post_json = fake_post  # noqa: SLF001
+
+    provider.complete("hi", "mistral-small-latest")
+
+    assert seen["url"] == "https://api.mistral.ai/v1/chat/completions"
+    assert seen["payload"]["model"] == "mistral-small-latest"
+    assert seen["payload"]["messages"] == [
+        {"role": "user", "content": "hi"}
+    ]
+    assert seen["headers"]["Authorization"] == "Bearer test-key"
+def test_mistral_estimates_tokens_when_usage_missing():
+    provider = MistralProvider(api_key="test-key")
+
+    provider._post_json = lambda url, payload, headers=None: {
+        "choices": [{"message": {"content": "hello world"}}]
+    }
+
+    result = provider.complete("hi", "mistral-small-latest")
+
+    assert result.text == "hello world"
+    assert result.input_tokens == 1
+    assert result.output_tokens == 2
 def test_missing_keys_raise_clear_errors(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     with pytest.raises(ProviderError, match="OPENAI_API_KEY is not set"):
         OpenAIProvider().complete("hi", "gpt-4o-mini")
     with pytest.raises(ProviderError, match="ANTHROPIC_API_KEY is not set"):
         AnthropicProvider().complete("hi", "claude-sonnet-4-5")
     with pytest.raises(ProviderError, match="GOOGLE_API_KEY"):
         GoogleProvider().complete("hi", "gemini-2.5-flash")
+    with pytest.raises(ProviderError, match="MISTRAL_API_KEY is not set"):
+        MistralProvider().complete("hi", "mistral-small-latest")
