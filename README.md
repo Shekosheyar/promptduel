@@ -43,6 +43,22 @@ export ANTHROPIC_API_KEY=sk-ant-...
 export GOOGLE_API_KEY=...
 ```
 
+**Windows** — set the key for your provider in the same terminal where you run PromptDuel. Replace `your-key` with your own value.
+
+PowerShell
+
+```powershell
+$env:OPENAI_API_KEY = "your-key"
+```
+
+Command Prompt (cmd.exe)
+
+```bat
+set "OPENAI_API_KEY=your-key"
+```
+
+Use `ANTHROPIC_API_KEY` or `GOOGLE_API_KEY` for the other providers. These settings last only for the current session. In either Windows shell, enter the command below on one line without the trailing backslash.
+
 Then run your first duel:
 
 ```bash
