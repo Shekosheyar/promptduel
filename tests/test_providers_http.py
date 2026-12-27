@@ -14,6 +14,7 @@ from promptduel.providers.base import ProviderError
 from promptduel.providers.google import GoogleProvider
 from promptduel.providers.ollama import OllamaProvider
 from promptduel.providers.openai import OpenAIProvider
+from promptduel.providers.deepseek import DeepSeekProvider
 
 
 def test_openai_parses_choices_and_usage():
@@ -94,9 +95,12 @@ def test_missing_keys_raise_clear_errors(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     with pytest.raises(ProviderError, match="OPENAI_API_KEY is not set"):
         OpenAIProvider().complete("hi", "gpt-4o-mini")
     with pytest.raises(ProviderError, match="ANTHROPIC_API_KEY is not set"):
         AnthropicProvider().complete("hi", "claude-sonnet-4-5")
     with pytest.raises(ProviderError, match="GOOGLE_API_KEY"):
         GoogleProvider().complete("hi", "gemini-2.5-flash")
+    with pytest.raises(ProviderError, match="DEEPSEEK_API_KEY is not set"):
+        DeepSeekProvider().complete("hi", "deepseek-chat")
