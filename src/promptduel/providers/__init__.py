@@ -14,6 +14,7 @@ from .google import GoogleProvider
 from .mock import MockProvider
 from .ollama import OllamaProvider
 from .openai import OpenAIProvider
+from .deepseek import DeepSeekProvider
 
 PROVIDERS: dict[str, type[BaseProvider]] = {
     "mock": MockProvider,
@@ -21,6 +22,7 @@ PROVIDERS: dict[str, type[BaseProvider]] = {
     "openai": OpenAIProvider,
     "anthropic": AnthropicProvider,
     "google": GoogleProvider,
+    "deepseek": DeepSeekProvider,
 }
 
 ALIASES: dict[str, str] = {
@@ -32,6 +34,7 @@ _MODEL_PREFIXES: list[tuple[tuple[str, ...], str]] = [
     (("gpt-", "o1-", "o3-", "o4-"), "openai"),
     (("claude",), "anthropic"),
     (("gemini",), "google"),
+    (("deepseek-",), "deepseek"),
 ]
 
 
@@ -72,4 +75,5 @@ __all__ = [
     "get_provider",
     "guess_provider",
     "resolve_model",
+    "DeepSeekProvider",
 ]

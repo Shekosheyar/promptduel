@@ -41,6 +41,9 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # Google (Gemini)
 export GOOGLE_API_KEY=...
+
+# DeepSeek
+export DEEPSEEK_API_KEY=...
 ```
 
 Then run your first duel:
@@ -95,6 +98,7 @@ See `examples/demo.toml` for a runnable example. `--models` on the command line 
 | OpenAI | `openai:gpt-4o-mini` | `OPENAI_API_KEY` | |
 | Anthropic | `anthropic:claude-sonnet-4-5` | `ANTHROPIC_API_KEY` | |
 | Google | `google:gemini-2.5-flash` | `GOOGLE_API_KEY` | `gemini:` also works |
+| DeepSeek | `deepseek:deepseek-chat` | `DEEPSEEK_API_KEY` | OpenAI-compatible API |
 
 Run `promptduel models` to list providers and the models with built-in cost estimates.
 
